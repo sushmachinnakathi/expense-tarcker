@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Trip Expense Planner</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        section {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quote {
+            background: white;
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .quote:hover {
+            background: #222;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 60%;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            margin: auto;
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 85%;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        .savings {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* GALLERY */
+        .gallery-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-box {
+            display: flex;
+            overflow-x: auto;
+            width: 75%;
+            gap: 20px;
+            scroll-behavior: smooth;
+            padding: 10px;
+        }
+
+        /* Hide scrollbar */
+        .gallery-box::-webkit-scrollbar {
+            display: none;
+        }
+        .gallery-box {
+            scrollbar-width: none;
+        }
+
+        .gallery-box img {
+            min-width: 250px;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .gallery-box img:hover {
+            transform: scale(1.1);
+        }
+
+        .gallery-wrapper button {
+            padding: 10px;
+            font-size: 18px;
+            background: #111;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer-wrapper {
+            width: 100%;
+            max-width: 1150px;
+            margin: 50px auto;
+        }
+
+        .developer-footer {
+            background: white;
+            border-radius: 26px;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h1>💰 Smart Trip Expense Planner</h1>
+</nav>
+
+<section>
+
+    <div class="quote">
+        "Adventure is priceless, but your wallet will thank you for tracking every rupee."
+    </div>
+
+    <div class="box">
+        <h2>Plan Your Trip</h2>
+
+        <input type="number" id="budget" placeholder="Enter Budget">
+
+        <select id="tripType">
+            <option value="">Select Trip Type</option>
+            <option value="temple">Temple</option>
+            <option value="beach">Beach</option>
+            <option value="valley">Valley</option>
+            <option value="waterfall">Waterfall</option>
+            <option value="forest">Forest</option>
+        </select>
+
+        <br>
+        <button onclick="planTrip()">Generate Plan</button>
+    </div>
+
+    <table id="planTable" style="display:none;">
+        <tr>
+            <th>Category</th>
+            <th>Allocated (₹)</th>
+            <th>Suggested (₹)</th>
+            <th>Savings (₹)</th>
+        </tr>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <h3 id="totalSavings"></h3>
+
+    <!-- GALLERY -->
+    <h2>Explore Travel Places</h2>
+
+    <div class="gallery-wrapper">
+        <button onclick="scrollLeft()">⬅</button>
+
+        <div class="gallery-box" id="galleryBox">
+
+            <!-- 👉 ADD YOUR IMAGES HERE -->
+            <img src="img1.jpeg" onerror="this.style.display='none'">
+            <img src="img2.jpeg" onerror="this.style.display='none'">
+            <img src="img3.jpeg" onerror="this.style.display='none'">
+            <img src="img4.jpeg" onerror="this.style.display='none'">
+            <img src="img5.jpeg" onerror="this.style.display='none'">
+            <img src="img6.jpeg" onerror="this.style.display='none'">
+            <img src="img7.jpeg" onerror="this.style.display='none'">
+            <img src="img8.jpeg" onerror="this.style.display='none'">
+            <img src="img9.jpeg" onerror="this.style.display='none'">
+            <img src="img10.jpeg" onerror="this.style.display='none'">
+            <img src="img11.jpeg" onerror="this.style.display='none'">
+        </div>
+
+        <button onclick="scrollRight()">➡</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<div class="footer-wrapper">
+    <section class="developer-footer">
+        <h2>About the Developer</h2>
+        <p><b>Sushma</b> – Computer Science student focused on solving real-world problems using structured logic and clean UI design.</p>
+    </section>
+</div>
+
+<script>
+function planTrip() {
+    const budget = parseFloat(document.getElementById("budget").value);
+    const type = document.getElementById("tripType").value;
+
+    if (!budget || !type) {
+        alert("Enter all fields");
+        return;
+    }
+
+    let food = budget * 0.25;
+    let stay = budget * 0.25;
+    let travel = budget * 0.30;
+    let shopping = budget * 0.20;
+
+    let suggestedFood = budget * 0.20;
+    let suggestedStay = budget * 0.20;
+    let suggestedTravel = budget * 0.35;
+    let suggestedShopping = budget * 0.15;
+
+    let totalSavings = 0;
+
+    function calc(a, s) {
+        let save = a - s;
+        totalSavings += save;
+        return save;
+    }
+
+    document.getElementById("planTable").style.display = "table";
+
+    document.getElementById("tableBody").innerHTML = `
+        <tr><td>Food</td><td>${food.toFixed(2)}</td><td>${suggestedFood.toFixed(2)}</td><td class="savings">${calc(food,suggestedFood).toFixed(2)}</td></tr>
+        <tr><td>Stay</td><td>${stay.toFixed(2)}</td><td>${suggestedStay.toFixed(2)}</td><td class="savings">${calc(stay,suggestedStay).toFixed(2)}</td></tr>
+        <tr><td>Travel</td><td>${travel.toFixed(2)}</td><td>${suggestedTravel.toFixed(2)}</td><td class="savings">${calc(travel,suggestedTravel).toFixed(2)}</td></tr>
+        <tr><td>Shopping</td><td>${shopping.toFixed(2)}</td><td>${suggestedShopping.toFixed(2)}</td><td class="savings">${calc(shopping,suggestedShopping).toFixed(2)}</td></tr>
+    `;
+
+    document.getElementById("totalSavings").innerText =
+        "Total Possible Savings: ₹" + totalSavings.toFixed(2);
+}
+
+function scrollLeft() {
+    document.getElementById("galleryBox").scrollBy({ left: -300, behavior: "smooth" });
+}
+
+function scrollRight() {
+    document.getElementById("galleryBox").scrollBy({ left: 300, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
